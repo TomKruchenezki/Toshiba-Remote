@@ -29,10 +29,10 @@ APK output:
 `app/build/outputs/apk/debug/app-debug.apk`
 
 ## GitHub build
-The included workflow builds a debug APK and uploads it as a workflow artifact.
+The included `.github/workflows/android-debug-apk.yml` builds a debug APK and uploads it as a workflow artifact on pushes to `main` or manual dispatch.
 
 ## First real-TV test
-The protocol layer is based on Android TV Remote v2 and still needs field validation against this exact Toshiba firmware, especially Toshiba-specific keys and wake-from-standby.
+Follow `docs/TEST_PLAN.md`. The protocol layer is based on Android TV Remote v2 and still needs field validation against this exact Toshiba firmware, especially Toshiba-specific keys and wake-from-standby.
 
 ## Privacy
 No cloud backend, account, analytics, or ads. TV control traffic stays on the local network.

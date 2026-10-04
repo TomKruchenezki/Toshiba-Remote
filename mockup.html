@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Tom's Toshiba Remote — Mockup</title>
+<style>
+:root{font-family:Inter,system-ui,Arial,sans-serif;background:#080a0d;color:#f4f6f8}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100vh;background:radial-gradient(circle at 50% 10%,#1e2230,#090b0e 46%,#050607)}
+.stage{width:min(460px,100vw);padding:24px}.phone{background:#0c0f13;border:8px solid #242830;border-radius:44px;padding:18px 14px 22px;box-shadow:0 30px 80px #0008;min-height:860px}
+.header{display:flex;justify-content:space-between;align-items:center;direction:ltr;padding:4px 8px 12px}.title{font-weight:800;font-size:18px}.status{font-size:12px;color:#6ee7a8}.tabs{display:flex;gap:8px;background:#171b21;border-radius:16px;padding:4px;margin-bottom:14px}.tabs button{flex:1;border:0;background:transparent;color:#9ca5b2;padding:10px;border-radius:12px;font-weight:700}.tabs button.active{background:#2b313a;color:#fff}
+.remote{border-radius:34px;padding:16px 16px 24px;max-width:350px;margin:auto;box-shadow:inset 0 1px 0 #ffffff0b}.black{background:linear-gradient(#171a20,#0d0f12)}.white{background:linear-gradient(#eeeae4,#dedad3);color:#17191d}.top{display:flex;justify-content:space-between;align-items:center}.round{width:48px;height:48px;border-radius:50%;border:0;background:#262b33;color:white;font-size:19px;font-weight:800}.power{background:#6f1f28}.white .round{background:#e5e1db;color:#202126}.white .power{color:#d33a3a}.dpad{width:220px;height:220px;border-radius:50%;background:#1a1e24;margin:14px auto;position:relative}.white .dpad{background:#15181d}.dpad button{position:absolute;border:0;background:transparent;color:white;font-size:26px;font-weight:800}.dpad .up{left:86px;top:10px}.dpad .down{left:86px;bottom:10px}.dpad .left{left:12px;top:86px}.dpad .right{right:12px;top:86px}.dpad .ok{left:72px;top:72px;width:76px;height:76px;border-radius:50%;background:#343a45;font-size:16px}.row{display:flex;gap:8px;margin:8px 0}.btn{flex:1;border:0;border-radius:13px;background:#272c34;color:white;padding:12px 6px;font-weight:800}.white .btn{background:#dedbd5;color:#181a1e}.brand{background:#f4f2ee;color:#111}.netflix{color:#d71920}.youtube{background:#d92b2b;color:white}.white .youtube{background:#d92b2b;color:white}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.grid button{border:0;border-radius:11px;background:#262b33;color:white;padding:13px;font-weight:800}.white .grid button{background:#ddd9d3;color:#181a1d}.label{text-align:center;margin-top:16px;font-weight:900;letter-spacing:2px;color:#69696d}.model{text-align:center;font-size:11px;color:#85858a}.hidden{display:none}.hint{text-align:center;color:#7d8693;font-size:12px;margin-top:16px;direction:rtl}
+</style>
+</head>
+<body>
+<div class="stage"><div class="phone"><div class="header"><div><div class="title">Toshiba 65\"</div><div class="status">● מחובר</div></div><div style="font-size:12px;color:#8e97a3">Tom Remote</div></div>
+<div class="tabs"><button id="bBlack" class="active">השלט השחור</button><button id="bWhite">CT‑95003</button></div>
+<div id="black" class="remote black">
+<div class="top"><button class="round">↩</button><button class="round">⌂</button><button class="round power">⏻</button></div>
+<div class="dpad"><button class="up">↑</button><button class="down">↓</button><button class="left">←</button><button class="right">→</button><button class="ok">OK</button></div>
+<div class="row"><button class="btn">VOL +<br>−</button><button class="btn">▦<br>APPS</button><button class="btn">CH +<br>−</button></div>
+<div class="row"><button class="btn brand netflix">NETFLIX</button><button class="btn youtube">YouTube</button><button class="btn brand">prime video</button></div>
+<div class="grid"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>MUTE</button><button>0</button><button>LAST</button></div>
+</div>
+<div id="white" class="remote white hidden">
+<div class="top" style="justify-content:center"><button class="round power">⏻</button></div>
+<div class="row"><button class="btn brand netflix">NETFLIX</button><button class="btn youtube">YouTube</button></div>
+<div class="row"><button class="btn">INPUT</button><button class="btn">Google Play</button></div>
+<div class="row"><button class="btn">▦</button><button class="btn">▶Ⅱ</button></div>
+<div class="row"><button class="btn" style="background:#17191e;color:#bcc4cf">MENU</button><button class="btn" style="background:#17191e;color:#fff">●●●</button><button class="btn" style="background:#17191e;color:#bcc4cf">12.3</button></div>
+<div class="dpad"><button class="up">↑</button><button class="down">↓</button><button class="left">←</button><button class="right">→</button><button class="ok">OK</button></div>
+<div class="row"><button class="btn" style="background:#17191e;color:#bcc4cf">←</button><button class="btn" style="background:#17191e;color:#bcc4cf">○</button><button class="btn" style="background:#17191e;color:#bcc4cf">GUIDE</button></div>
+<div class="row"><button class="btn">VOL +<br>−</button><button class="btn">MUTE</button><button class="btn">CH +<br>−</button></div>
+<div class="row"><button class="btn">Subtitle</button><button class="btn">TEXT</button><button class="btn">PVR</button></div>
+<div class="label">TOSHIBA</div><div class="model">CT‑95003</div>
+</div>
+<div class="hint">דמו עיצובי: אפשר לעבור בין שני השלטים. באפליקציה הכפתורים מחוברים לפרוטוקול Android TV Remote v2.</div>
+</div></div>
+<script>
+const bb=document.getElementById('bBlack'), bw=document.getElementById('bWhite'), b=document.getElementById('black'), w=document.getElementById('white');
+bb.onclick=()=>{bb.classList.add('active');bw.classList.remove('active');b.classList.remove('hidden');w.classList.add('hidden')};
+bw.onclick=()=>{bw.classList.add('active');bb.classList.remove('active');w.classList.remove('hidden');b.classList.add('hidden')};
+</script>
+</body></html>
