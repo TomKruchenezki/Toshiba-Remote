@@ -22,6 +22,16 @@ jobs:
       - name: Extract source
         run: unzip -q TomToshibaRemote-v0.2-source.zip -d srcbundle
 
+      - name: Fix Android string escaping
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("srcbundle/TomToshibaRemote/app/src/main/res/values/strings.xml")
+          s = p.read_text()
+          s = s.replace("Tom's Toshiba Remote", "Tom\\'s Toshiba Remote")
+          p.write_text(s)
+          PY
+
       - name: Build debug APK
         working-directory: srcbundle/TomToshibaRemote
         run: gradle :app:assembleDebug --stacktrace
