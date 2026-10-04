@@ -30,6 +30,18 @@ jobs:
           s = p.read_text()
           s = s.replace("Tom's Toshiba Remote", "Tom\\'s Toshiba Remote")
           p.write_text(s)
+
+          g = Path("srcbundle/TomToshibaRemote/app/build.gradle.kts")
+          t = g.read_text()
+          marker = "    buildFeatures { compose = true }"
+          replacement = """    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    buildFeatures { compose = true }"""
+          t = t.replace(marker, replacement)
+          g.write_text(t)
           PY
 
       - name: Build debug APK
