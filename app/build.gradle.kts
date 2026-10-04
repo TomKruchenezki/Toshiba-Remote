@@ -16,11 +16,17 @@ android {
         versionName = "0.2.0"
     }
 
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
     buildFeatures { compose = true }
 
     packaging {
         resources.excludes += setOf(
-            "META-INF/AL2.0", "META-INF/LGPL2.1",
+            "META-INF/AL2.0",
+            "META-INF/LGPL2.1",
             "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
         )
     }
@@ -32,10 +38,13 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.activity:activity-compose:1.10.1")
+
     implementation(platform("androidx.compose:compose-bom:2025.01.01"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
+
     implementation("org.bouncycastle:bcpkix-jdk18on:1.80")
+
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
