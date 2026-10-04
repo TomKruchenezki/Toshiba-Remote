@@ -1,38 +1,133 @@
+<div align="center">
+
 # Tom's Toshiba Remote
 
-Personal Android remote for a Toshiba 65-inch Android TV, modeled after the two physical remotes photographed for the project (including Toshiba CT-95003).
+**A native Android remote built specifically for a Toshiba 65-inch Android TV.**
 
-## Current version: 0.2.0
+Two remote layouts inspired by the physical remotes, local-only communication, no ads, no account, no cloud.
 
-Implemented:
-- Android TV Remote Service v2 pairing over TLS (port 6467)
-- Remote control over TLS (port 6466)
-- mDNS discovery via `_androidtvremote2._tcp.`
-- Persistent client certificate and remembered TV IP
-- D-pad, OK, Back, Home, Power, volume, mute, channel, Input, Guide, media and TV keys
+[![Build APK](https://github.com/TomKruchenezki/Toshiba-Remote/actions/workflows/build-apk.yml/badge.svg)](https://github.com/TomKruchenezki/Toshiba-Remote/actions/workflows/build-apk.yml)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.0-7F52FF?logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
+![Android](https://img.shields.io/badge/Android-minSdk%2026-3DDC84?logo=android&logoColor=white)
+![Version](https://img.shields.io/badge/version-0.2.0-6C63FF)
+
+</div>
+
+## Overview
+
+Tom's Toshiba Remote is a personal Android app that recreates the two physical remotes used with a Toshiba 65-inch Android TV, including the Toshiba CT-95003 layout.
+
+The app talks directly to Android TV over the home network using the Android TV Remote v2 protocol. Pairing is local, credentials are stored on-device, and remote-control traffic does not pass through a backend.
+
+## Highlights
+
+- Two dedicated remote skins based on the photographed black and white remotes
+- D-pad, OK, Home, Back, Power, Volume, Mute, Channel, Input, Guide and media controls
 - Netflix, YouTube, Prime Video and Google Play shortcuts
-- Two Compose skins matching the photographed black and white remotes
-- Haptic feedback and selected long-press support
-- GitHub Actions APK build workflow
+- Android TV discovery through mDNS
+- TLS pairing and control channels
+- Remembered TV connection and local client certificate
+- Haptic feedback and long-press support
+- Native Kotlin + Jetpack Compose UI
+- CI-generated debug APK through GitHub Actions
 
-## Build locally
-Open the project in current Android Studio, let Gradle sync, then run the `app` configuration on an Android phone.
+## Project structure
 
-Command-line build (with Android SDK 35 installed and Gradle 8.9 available):
+```text
+app/
+└── src/main/
+    ├── java/com/tom/toshibaremote/
+    │   ├── data/       # Preferences and certificate storage
+    │   ├── protocol/   # Discovery, pairing, TLS and TV commands
+    │   └── ui/         # Compose screens and remote layouts
+    ├── res/
+    └── AndroidManifest.xml
+
+docs/
+├── PRODUCT_SPEC.md
+├── ARCHITECTURE.md
+├── TEST_PLAN.md
+├── CHANGELOG.md
+└── ROADMAP.md
+```
+
+## Architecture
+
+```text
+Galaxy phone
+     │
+     │  Wi-Fi / local network
+     ▼
+Android TV Remote Service
+     │
+     ├── mDNS discovery
+     ├── TLS pairing :6467
+     └── TLS control :6466
+     │
+     ▼
+Toshiba 65-inch Android TV
+```
+
+For implementation details, see [Architecture](docs/ARCHITECTURE.md).
+
+## Build
+
+Requirements:
+
+- JDK 17
+- Android SDK 35
+- Gradle 8.9
+- Android Studio recommended
+
+Build the debug APK:
 
 ```bash
 gradle :app:assembleDebug
 ```
 
-APK output:
+Output:
 
-`app/build/outputs/apk/debug/app-debug.apk`
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
 
-## GitHub build
-The included `.github/workflows/android-debug-apk.yml` builds a debug APK and uploads it as a workflow artifact on pushes to `main` or manual dispatch.
+GitHub Actions also builds a downloadable debug APK artifact on pushes to `main`.
 
-## First real-TV test
-Follow `docs/TEST_PLAN.md`. The protocol layer is based on Android TV Remote v2 and still needs field validation against this exact Toshiba firmware, especially Toshiba-specific keys and wake-from-standby.
+## Current status
 
-## Privacy
-No cloud backend, account, analytics, or ads. TV control traffic stays on the local network.
+**v0.2.0 - installable prototype**
+
+The app compiles successfully and produces an installable APK. The next milestone is real-device validation against the exact Toshiba firmware, including Toshiba-specific button mappings and wake-from-standby behavior.
+
+See [Test Plan](docs/TEST_PLAN.md) and [Roadmap](docs/ROADMAP.md).
+
+## Privacy and security
+
+- No analytics
+- No advertising
+- No account system
+- No cloud backend
+- TV communication stays on the local network
+
+Never commit pairing codes, certificates, private keys, Wi-Fi credentials, or private network details.
+
+## Documentation
+
+| Document | Purpose |
+| --- | --- |
+| [Product spec](docs/PRODUCT_SPEC.md) | Scope, UX and product requirements |
+| [Architecture](docs/ARCHITECTURE.md) | Technical design and protocol layers |
+| [Test plan](docs/TEST_PLAN.md) | TV validation checklist |
+| [Roadmap](docs/ROADMAP.md) | Planned development milestones |
+| [Changelog](docs/CHANGELOG.md) | Version history |
+
+## Tech stack
+
+**Kotlin · Jetpack Compose · Material 3 · Android TV Remote v2 · TLS · mDNS · Bouncy Castle · GitHub Actions**
+
+---
+
+<div align="center">
+Built as a purpose-made remote for one TV, with room to grow into a polished daily-driver app.
+</div>
