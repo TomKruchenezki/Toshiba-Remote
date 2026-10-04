@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/logo.svg" width="120" alt="Tom's Toshiba Remote logo">
+
 # Tom's Toshiba Remote
 
 **A native Android remote built specifically for a Toshiba 65-inch Android TV.**
