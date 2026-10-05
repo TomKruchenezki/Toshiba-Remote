@@ -10,18 +10,21 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import java.io.OutputStream
 import javax.net.ssl.SSLSocket
 
 class RemoteClient(private val tls: TlsFactory) {
     private val _connected = MutableStateFlow(false)
     val connected: StateFlow<Boolean> = _connected
+
     private val _lastError = MutableStateFlow<String?>(null)
     val lastError: StateFlow<String?> = _lastError
 
     private var socket: SSLSocket? = null
     private var reader: Job? = null
-    private var activeFeatures = FEATURE_PING or FEATURE_KEY or FEATURE_POWER or FEATURE_VOLUME or FEATURE_APP_LINK
+    private var activeFeatures =
+        FEATURE_PING or FEATURE_KEY or FEATURE_IME or FEATURE_POWER or FEATURE_VOLUME or FEATURE_APP_LINK
     private val writeMutex = Mutex()
 
     fun connect(scope: CoroutineScope, host: String) {
@@ -55,7 +58,9 @@ class RemoteClient(private val tls: TlsFactory) {
     }
 
     suspend fun sendKey(keyCode: Int, direction: Int = 3) {
-        val inner = Proto.fieldVarint(1, keyCode.toLong()) + Proto.fieldVarint(2, direction.toLong())
+        val inner =
+            Proto.fieldVarint(1, keyCode.toLong()) +
+                Proto.fieldVarint(2, direction.toLong())
         send(Proto.fieldMessage(10, inner))
     }
 
@@ -68,12 +73,26 @@ class RemoteClient(private val tls: TlsFactory) {
             val payload = Proto.readFrame(s.inputStream)
             when {
                 Proto.hasField(payload, 1) -> handleConfigure(payload)
-                Proto.hasField(payload, 2) -> send(Proto.fieldMessage(2, Proto.fieldVarint(1, activeFeatures.toLong())))
+
+                Proto.hasField(payload, 2) -> {
+                    send(
+                        Proto.fieldMessage(
+                            2,
+                            Proto.fieldVarint(1, activeFeatures.toLong())
+                        )
+                    )
+                }
+
+                Proto.hasField(payload, 3) -> {
+                    _lastError.value = "Android TV Remote Service returned a protocol error"
+                }
+
                 Proto.hasField(payload, 8) -> {
                     val ping = Proto.bytes(payload, 8) ?: ByteArray(0)
                     val value = Proto.number(ping, 1) ?: 1
                     send(Proto.fieldMessage(9, Proto.fieldVarint(1, value)))
                 }
+
                 Proto.hasField(payload, 40) -> {
                     val start = Proto.bytes(payload, 40)
                     _connected.value = start?.let { Proto.number(it, 1) == 1L } ?: true
@@ -86,26 +105,35 @@ class RemoteClient(private val tls: TlsFactory) {
         val cfg = Proto.bytes(payload, 1) ?: return
         val supported = (Proto.number(cfg, 1) ?: activeFeatures.toLong()).toInt()
         activeFeatures = activeFeatures and supported
-        val info = Proto.fieldVarint(3, 1) +
-            Proto.fieldString(4, "1") +
-            Proto.fieldString(5, "com.tom.toshibaremote") +
-            Proto.fieldString(6, "0.1.0")
-        val response = Proto.fieldVarint(1, activeFeatures.toLong()) + Proto.fieldMessage(2, info)
+
+        val info =
+            Proto.fieldVarint(3, 1) +
+                Proto.fieldString(4, "1") +
+                Proto.fieldString(5, "atvremote") +
+                Proto.fieldString(6, "1.0.0")
+
+        val response =
+            Proto.fieldVarint(1, activeFeatures.toLong()) +
+                Proto.fieldMessage(2, info)
+
         send(Proto.fieldMessage(1, response))
     }
 
     private suspend fun send(payload: ByteArray) {
-        val s = socket ?: error("Not connected to TV")
-        writeMutex.withLock {
-            val out: OutputStream = s.outputStream
-            out.write(Proto.frame(payload))
-            out.flush()
+        withContext(Dispatchers.IO) {
+            val s = socket ?: error("Not connected to TV")
+            writeMutex.withLock {
+                val out: OutputStream = s.outputStream
+                out.write(Proto.frame(payload))
+                out.flush()
+            }
         }
     }
 
     companion object {
         const val FEATURE_PING = 1 shl 0
         const val FEATURE_KEY = 1 shl 1
+        const val FEATURE_IME = 1 shl 2
         const val FEATURE_POWER = 1 shl 5
         const val FEATURE_VOLUME = 1 shl 6
         const val FEATURE_APP_LINK = 1 shl 9
