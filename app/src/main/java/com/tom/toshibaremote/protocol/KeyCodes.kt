@@ -14,6 +14,7 @@ object KeyCodes {
     const val VOLUME_DOWN = 25
     const val POWER = 26
     const val ENTER = 66
+    const val MENU = 82
     const val SEARCH = 84
     const val MEDIA_PLAY_PAUSE = 85
     const val MEDIA_STOP = 86
@@ -21,7 +22,6 @@ object KeyCodes {
     const val MEDIA_PREVIOUS = 88
     const val MEDIA_REWIND = 89
     const val MEDIA_FAST_FORWARD = 90
-    const val MENU = 82
     const val VOLUME_MUTE = 164
     const val INFO = 165
     const val CHANNEL_UP = 166
@@ -32,14 +32,19 @@ object KeyCodes {
     const val BOOKMARK = 174
     const val CAPTIONS = 175
     const val SETTINGS = 176
+    const val TV_POWER = 177
     const val TV_INPUT = 178
+    const val STB_POWER = 179
+    const val STB_INPUT = 180
     const val PROG_RED = 183
     const val PROG_GREEN = 184
     const val PROG_YELLOW = 185
     const val PROG_BLUE = 186
+    const val APP_SWITCH = 187
     const val LAST_CHANNEL = 229
     const val TV_TELETEXT = 233
     const val TV_NUMBER_ENTRY = 234
+    const val TV_CONTENTS_MENU = 256
 
     const val START_LONG = 1
     const val END_LONG = 2
