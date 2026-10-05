@@ -16,9 +16,16 @@ import java.security.cert.X509Certificate
 import java.util.Date
 
 /** Persistent mTLS identity used by Android TV Remote v2. */
-class CertManager(context: Context) {
-    private val storeFile = File(context.filesDir, "tom_toshiba_client.p12")
-    private val alias = "tom-toshiba-remote"
+class CertManager(
+    context: Context,
+    profile: String = "toshiba"
+) {
+    private val isCellcom = profile.equals("cellcom", ignoreCase = true)
+    private val storeFile = File(
+        context.filesDir,
+        if (isCellcom) "tom_cellcom_client.p12" else "tom_toshiba_client.p12"
+    )
+    private val alias = if (isCellcom) "tom-cellcom-remote" else "tom-toshiba-remote"
     private val password = "tom-local-remote".toCharArray()
 
     lateinit var keyStore: KeyStore
@@ -47,7 +54,9 @@ class CertManager(context: Context) {
         val generator = KeyPairGenerator.getInstance("RSA")
         generator.initialize(2048, SecureRandom())
         val pair = generator.generateKeyPair()
-        val subject = X500Name("CN=TomToshibaRemote")
+        val subject = X500Name(
+            if (isCellcom) "CN=TomCellcomRemote" else "CN=TomToshibaRemote"
+        )
         val now = System.currentTimeMillis()
         val builder = X509v3CertificateBuilder(
             subject,
