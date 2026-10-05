@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+- Fixed all remote button commands failing silently on Android because socket writes were happening on the main UI thread.
+- Moved Android TV command transmission to `Dispatchers.IO`.
+- Aligned the Remote v2 client identity with the reference implementation (`atvremote`, version `1.0.0`).
+- Enabled IME capability negotiation and surfaced protocol errors internally.
+
 ## 0.2.0
 - Reworked both remote layouts to match the photographed remotes more closely.
 - Fixed black-remote volume/channel controls so plus and minus are separate commands.
