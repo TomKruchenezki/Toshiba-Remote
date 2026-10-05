@@ -2,17 +2,17 @@
 
 <img src="docs/assets/logo.svg" width="120" alt="Tom's Toshiba Remote logo">
 
-# Tom's Toshiba Remote
+# Tom Remote
 
-**A native Android remote built specifically for a Toshiba 65-inch Android TV.**
+**One Android app, two physical remotes, two independent Android TV connections.**
 
-Two remote layouts inspired by the physical remotes, local-only communication, no ads, no account, no cloud.
+Pixel-matched Cellcom and Toshiba CT-95003 layouts, each paired to its own device. Local-only communication, no ads, no account, no cloud.
 
 [![Build APK](https://github.com/TomKruchenezki/Toshiba-Remote/actions/workflows/build-apk.yml/badge.svg)](https://github.com/TomKruchenezki/Toshiba-Remote/actions/workflows/build-apk.yml)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.0-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-minSdk%2026-3DDC84?logo=android&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.2.0-6C63FF)
+![Version](https://img.shields.io/badge/version-0.3.0-6C63FF)
 
 </div>
 
@@ -98,9 +98,9 @@ GitHub Actions also builds a downloadable debug APK artifact on pushes to `main`
 
 ## Current status
 
-**v0.2.0 - installable prototype**
+**v0.3.0 - dual-device hardware-validation beta**
 
-The app compiles successfully and produces an installable APK. The next milestone is real-device validation against the exact Toshiba firmware, including Toshiba-specific button mappings and wake-from-standby behavior.
+The app compiles successfully and produces a verified installable APK. Core Toshiba control has already been validated on the real TV. The current milestone is validating the new Cellcom pairing plus every physical-button mapping on both devices before cutting the signed v1.0 release.
 
 See [Test Plan](docs/TEST_PLAN.md) and [Roadmap](docs/ROADMAP.md).
 
@@ -131,5 +131,5 @@ Never commit pairing codes, certificates, private keys, Wi-Fi credentials, or pr
 ---
 
 <div align="center">
-Built as a purpose-made remote for one TV, with room to grow into a polished daily-driver app.
+Built as a purpose-made two-device remote: Cellcom TV + Toshiba CT-95003.
 </div>
